@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Search</title>
+    <link rel="stylesheet" href="../2-CSS/Style.css">
+    <link rel="stylesheet" href="../2-CSS/search.css">
+</head>
+
+<body>
+    <div class="header">
+        <a href="home.html">
+            <img src="../4-Images/JobHub_Logo(2)white.png" width="150">
+        </a>
+        <div class="nav"></div>
+    </div>
+
+    <hr class="divider">
+
+    <section class="search-card" style="max-width:500px; text-align:center;">
+        <h2>Search Jobs</h2>
+
+        <div class ="form-row">
+            <input type="text" id="titleInput" placeholder="Job Title" required>
+            <button class="apply-btn" onclick="searchByTitle()">Search by Title</button>
+        </div><br><br>
+
+        <div class="form-row">
+            <input type="number" id="expInput" placeholder="Years of Experience" min="0" required>
+            <button class="secondary-btn" onclick="searchByExp()">Search by Experience</button>
+        </div>
+    </section>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+    <script src="../3-JS/navbar.js"></script>
+    <script src="../3-JS/search.js"></script>
+</body>
+</html>

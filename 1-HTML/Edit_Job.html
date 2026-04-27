@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Edit Job | Admin</title> 
+    <link rel="stylesheet" href="../2-CSS/Style.css">
+    <link rel="stylesheet" href="../2-CSS/Admin.css">
+
+</head>
+
+<body>
+    <div class="header">
+        <a href="home.html">
+            <img src="../4-Images/JobHub_Logo(2)white.png" width="150">
+        </a>
+        <div class="nav"></div>
+    </div>
+
+    <header>
+        <h1 >Edit Job Details</h1>
+        <hr>
+        <p align = "center">Update the information for the selected job below. Make sure to save your changes.</p>
+    </header>
+
+    <main>
+        <form onsubmit="updateJob(event)">
+            <fieldset>
+                <legend>Update Job Details</legend>
+
+                <p>
+                    <label for="job_id">Job ID:</label><br>
+                    <input type="text" id="job_id" readonly>
+                </p>
+
+                <p>
+                    <label for="job_title">Job Title:</label><br>
+                    <input type="text" id="job_title" required>
+                </p>
+
+                <p>
+                    <label for="company_name">Company Name:</label><br>
+                    <input type="text" id="company_name" required>
+                </p>
+
+                <p>
+                    <label for="location">Location:</label><br>
+                    <input type="text" id="location" required>
+                </p>
+
+                <p>
+                    <label for="job_type">Job Type:</label><br>
+                    <input type="text" id="job_type" required>
+                </p>
+
+                <p>
+                    <label for="job_link">Original Job Link:</label><br>
+                    <input type="url" id="job_link" >
+                </p>
+
+                <p>
+                    <label for="salary">Salary:</label><br>
+                    <input type="number" id="salary" min="0" required>
+                </p>
+
+                <p>
+                    <label for="job_status">Job Status:</label><br>
+                    <select id="job_status" required>
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="experience">Years of Experience:</label><br>
+                    <input type="number" id="experience" min="0" required>
+                </p>
+
+                <p>
+                    <label for="description">Job Description:</label><br>
+                    <textarea id="description" rows="8" cols="60" required></textarea>
+                </p>
+
+                <p>
+                    <label for="requirements">Job Requirements:</label><br>
+                    <textarea id="requirements" rows="8" cols="60" required></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Save Changes</button>
+                    <a href="Admin_Job_List.html"><button type="button">Cancel</button></a>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+    <script src="../3-JS/data.js"></script>
+    <script src="../3-JS/admin.js"></script>
+    <script src="../3-JS/appliedThing.js"></script>
+    <script src="../3-JS/navbar.js"></script>
+</body>
+</html>
