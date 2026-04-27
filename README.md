@@ -17,3 +17,10 @@ It features a complete workflow for managing job postings and applications with 
 ## 🚀 How to Run
 1. Clone the repository.
 2. Open `1-HTML/home.html` in any modern browser.
+
+## 👥 Team Members
+* Maryam Nabil
+* Catrin Wagih
+* Beshoy Robert
+* Robin Sherif
+* Andrew Wael
