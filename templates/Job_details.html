@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Job Details</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Job_Details.css' %}">
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+    <h1 class="page-title">Job Details</h1>
+
+    <div id="jobDetailsContainer">
+        <div class="job-card">
+            <h2 class="job-title">{{ job.title }}</h2>
+            <p class="company-name"><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Type:</strong> {{ job.get_type_display }}</p>
+            <p><strong>Status:</strong> {{ job.get_status_display }}</p>
+            <p><strong>Salary:</strong> {{ job.salary|default:"Not specified" }}</p>
+            <p><strong>Experience Required:</strong> {{ job.experience }} years</p>
+        
+            <h3 class="section-title">Description</h3>
+            <p class="description">{{ job.description }}</p>
+
+            <h3 class="section-title">Requirements</h3>
+            <p>{{ job.requirements }}</p>
+
+            <p><strong>Created By Admin ID:</strong> 
+                {% if job.created_by %}
+                    {{ job.created_by.profile.admin_id|default:job.created_by.username }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+
+            <div class="job-actions">
+                {% if job.applicationUrl %}
+                    <a href="{{ job.applicationUrl }}" target="_blank" class="apply-btn">Apply on Site</a>
+                {% else %}
+                    <a href="{% url 'application_form' %}" class="apply-btn">Apply Now</a>
+                {% endif %}
+                    <a href="{% url 'job_list' %}" class="secondary-btn">Back to Jobs</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+    
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/jobs.js' %}?v=1"></script>
+    <script src="{% static 'js/appliedThing.js' %}"></script>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}?v=1"></script>
+</body>
+</html>

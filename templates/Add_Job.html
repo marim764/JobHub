@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Add New Job | Admin</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Admin.css' %}">
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="200">
+        </a>
+        <div class="nav"></div>
+    </div>
+
+    <h1>Job Portal (Company Admin)</h1>
+
+    <main>
+        <h2>Add a New Job Opportunity</h2>
+
+        <form method="POST" action="{% url 'add_job' %}">
+            {% csrf_token %}
+            <fieldset>
+                <legend>Job Details</legend>
+
+                <p>
+                    <label for="job_title">Job Title:</label><br>
+                    <input type="text" id="job_title" name="job_title" required>
+                </p>
+
+                <p>
+                    <label for="company_name">Company Name:</label><br>
+                    <input type="text" id="company_name" name="company_name" required>
+                </p>
+
+                <p>
+                    <label for="location">Location:</label><br>
+                    <input type="text" id="location" name="location" required>
+                </p>
+
+                <p>
+                    <label for="job_type">Job Type:</label><br>
+                    <select id="job_type" name="job_type" required>
+                        <option value="OFFICE">Office</option>
+                        <option value="REMOTE">Remote</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="job_link">Job Link (URL) - <i>Leave blank if Internal</i>:</label><br>
+                    <input type="url" id="job_link" name="job_link" placeholder="https://www.linkedin.com/...">
+                </p>
+
+                <p>
+                    <label for="salary">Salary:</label><br>
+                    <input type="number" id="salary" name="salary" min="0" required>
+                </p>
+
+                <select id="job_status" name="job_status" required>
+                    <option value="OPEN">Open</option>
+                    <option value="CLOSED">Closed</option>
+                </select>
+                
+                <p>
+                    <label for="experience">Years of Experience:</label><br>
+                    <input type="number" id="experience" name="experience" min="0" required>
+                </p>
+
+                <p>
+                    <label for="description">Job Description:</label><br>
+                    <textarea id="description" name="description" rows="5" cols="40" required></textarea>
+                </p>
+
+                <p>
+                    <label for="requirements">Job Requirements:</label><br>
+                    <textarea id="requirements" name="requirements" rows="5" cols="40" required></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Create Job</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "python.defaultInterpreterPath": "c:\\Users\\saefw\\Web-Project\\venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": [
+        "c:\\Users\\saefw\\Web-Project\\venv\\Lib\\site-packages"
+    ],
+    "pylint.args": [
+        "--load-plugins=pylint_django",
+        "--django-settings-module=config.settings"
+    ]
+}

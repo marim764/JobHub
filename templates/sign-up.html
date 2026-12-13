@@ -1,0 +1,79 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Sign Up</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+
+    <section class="card" style="max-width:450px; text-align:center;">
+        <h2>Create Account</h2>
+        <p>Fill in your details to get started</p>
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: red;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form id="signupForm" method="POST">
+
+            {% csrf_token %}
+
+            <input name="username" id="username" type="text" placeholder="Username" required autofocus><br><br>
+
+            <input name="email" id="email" type="email" placeholder="your@email.com" required><br><br>
+
+            <input name="password" id="password" type="password" placeholder="Password" required><br><br>
+
+            <input name="confirmPassword" id="confirmPassword" type="password" placeholder="Confirm Password" required>
+
+            <p>Account Type:</p>
+            <label>
+                <input type="radio" name="role" value="User" id="roleUser" required> User
+            </label><br>
+
+            <label>
+                <input type="radio" name="role" value="Admin" id="roleAdmin" required> Admin
+            </label><br><br>
+
+            <div id="adminIdContainer" style="display: none;">
+                <input name="admin_id" id="adminId" type="text" placeholder="Enter your Admin ID"><br><br>
+            </div>
+
+            <button class="apply-btn">Create Account</button>
+        </form><br>
+
+        <p>
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+    </section>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+    <script src="{% static 'js/signup.js' %}"></script>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+
+</body>
+</html>

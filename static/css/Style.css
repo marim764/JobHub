@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+/* ===== Typography ===== */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #222222;
+}
+
+p, span, li, input, textarea, table, th, td {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: #222222;
+}
+
+a, button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* ===== Body ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #F7F7F9;
+    margin: 0;
+}
+
+/* ===== Header ===== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: calc(100% - 30px);
+    margin: 15px auto;
+    border-radius: 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(90deg, #6C3BFF, #222);
+    padding: 15px 40px;
+    box-sizing: border-box;
+
+    transition: all 0.4s ease-in-out;
+}
+
+.header.stuck {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #ffffff;
+    margin: 0 10px;
+}
+
+.nav a:hover {
+    border-bottom: 2px solid #FFFFFF;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    position: relative;
+    min-height: 90vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    width: 100%;
+    margin: 0;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Background only */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.40), rgba(0, 0, 0, 0.40)),
+        url("../images/BackGround.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: brightness(85%);
+}
+
+/* Content above background */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 35px;
+}
+
+/* ===== Buttons ===== */
+.apply-btn {
+    background: #8B5CF6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s;
+    margin-right: 35px;
+}
+
+.apply-btn:hover {
+    background: #6C3BFF;
+    transform: scale(1.05);
+    
+}
+
+.secondary-btn {
+    background: #e4e6eb;
+    color: #6C3BFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s;
+
+}
+
+.secondary-btn:hover {
+    background: #8B5CF6;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ===== Cards ===== */
+.card {
+    background: white;
+    padding: 25px;
+    margin: 15px auto;
+    width: 75%;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.card h2, .card h3 {
+    color: #6C3BFF;
+}
+
+/* ===== Platforms ===== */
+.platforms {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+#logoutBtn {
+    color: #5B21B6 !important; 
+    background-color: #FFFFFF; 
+    padding: 8px 16px; 
+    border-radius: 6px; 
+    text-decoration: none; 
+    font-weight: bold; 
+    border: 2px solid #FFFFFF; 
+    transition: all 0.3s ease; 
+}
+
+#logoutBtn:hover {
+    color: #FFFFFF !important; 
+    background-color: #EF4444;
+    border-color: #EF4444; 
+}
+
+/* ===== Footer ===== */
+.dark-footer {
+    background-color: #1c0e4b;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: auto;
+}
+
+.dark-footer p {
+    color: #dddddd;
+}

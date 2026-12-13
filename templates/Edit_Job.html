@@ -1,0 +1,117 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Edit Job | Admin</title> 
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Admin.css' %}">
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div>
+    </div>
+
+    <header>
+        <h1>Edit Job Details</h1>
+        <hr>
+        <p align="center">Update the information for the selected job below. Make sure to save your changes.</p>
+    </header>
+
+    <main>
+        <form method="POST" action="{% url 'edit_job' %}">
+             {% csrf_token %}
+            <fieldset>
+                <legend>Update Job Details</legend>
+
+                <p>
+                    <label for="job_id">Job ID:</label><br>
+                    <input type="hidden" id="job_id" name="job_id" value="{{ job.id }}">
+                </p>
+
+                <p>
+                    <label for="job_title">Job Title:</label><br>
+                    <input type="text" id="job_title" name="job_title" value="{{ job.title }}" required>
+                </p>
+
+                <p>
+                    <label for="company_name">Company Name:</label><br>
+                    <input type="text" id="company_name" name="company_name" value="{{ job.company }}" required>
+                </p>
+
+                <p>
+                    <label for="location">Location:</label><br>
+                    <input type="text" id="location" name="location" value="{{ job.location }}" required>
+                </p>
+
+                <p>
+                    <label for="job_type">Job Type:</label><br>
+                    <select id="job_type" name="job_type" required>
+                        <option value="REMOTE" {% if job.type == "REMOTE" %}selected{% endif %}>Remote</option>
+                        <option value="OFFICE" {% if job.type == "OFFICE" %}selected{% endif %}>Office</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="job_link">Original Job Link:</label><br>
+                    <input type="url" id="job_link" name="job_link" value="{{ job.applicationUrl|default:'' }}">
+                </p>
+
+                <p>
+                    <label for="salary">Salary:</label><br>
+                    <input type="number" id="salary" name="salary" value="{{ job.salary|default:'' }}" min="0" required>
+                </p>
+
+                <p>
+                    <label for="job_status">Job Status:</label><br>
+                    <select id="job_status" name="job_status" required>
+                        <option value="OPEN"   {% if job.status == "OPEN"   %}selected{% endif %}>Open</option>
+                        <option value="CLOSED" {% if job.status == "CLOSED" %}selected{% endif %}>Closed</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="experience">Years of Experience:</label><br>
+                    <input type="number" id="experience" name="experience" value="{{ job.experience|default:'' }}" min="0" required>
+                </p>
+
+                <p>
+                    <label for="description">Job Description:</label><br>
+                    <textarea id="description" name="description" rows="8" cols="60" required>{{ job.description }}</textarea>
+                </p>
+
+                <p>
+                    <label for="requirements">Job Requirements:</label><br>
+                    <textarea id="requirements" name="requirements" rows="8" cols="60" required>{{ job.requirements }}</textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Save Changes</button>
+                    <a href="{% url 'admin_jobs' %}">
+                        <button type="button">Cancel</button>
+                    </a>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+.page-title {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  font-size: 36px;
+  font-weight: bold;
+  color: #222222;
+}
+
+.job-header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.job-card {
+  background: #fff;
+  width: 70%;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #e4e6eb;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.job-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.job-info {
+  color: #666;
+  font-size: 14px;
+}
+
+.job-info::before {
+  content: "📍 ";
+}
+
+.job-meta {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.job-meta p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* العناوين زي Job Description */
+.section-title {
+  margin-top: 25px;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.description {
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.requirements li {
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* المسافات بين التفاصيل */
+.job-card p {
+  margin-bottom: 10px;
+}
+
+/* الأزرار */
+.apply-btn {
+  display: inline-block;
+  margin-top: 20px;
+  margin-right: 10px;
+  padding: 12px 20px;
+  background: #6c4df6;
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.secondary-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #e4e6eb;
+  color: #222;
+  border-radius: 10px;
+  text-decoration: none;
+}

@@ -1,0 +1,104 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Home</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Find Your Dream Job</h1>
+
+        <p>
+            Explore job opportunities from LinkedIn, Wuzzuf, Indeed and more in one place.
+        </p>
+
+        <a href="{% url 'job_list' %}">
+            <button class="apply-btn">Browse Jobs</button>
+        </a>
+
+        <a href="{% url 'search_results' %}">
+            <button class="secondary-btn">Search Jobs</button>
+        </a>
+    </div>
+</section>
+
+    <section class="card">
+        <h2>How It Works</h2>
+        <p>1. Browse Jobs: Explore a curated list of job opportunities.</p>
+        <p>2. Search Jobs: Find jobs that match your skills.</p>
+        <p>3. View Details: See full job descriptions.</p>
+        <p>4. Apply: Apply directly from the source.</p>
+    </section>
+
+    <section class="card" class="Platforms">
+        <h2>Jobs From Top Platforms</h2>
+        <div>
+            <a href="https://www.linkedin.com" target="_blank">
+                <img src="{% static 'images/linkedin.png' %}" width="80">
+            </a>
+
+            <a href="https://www.indeed.com" target="_blank">
+                <img src="{% static 'images/Indeed.png' %}" width="100">
+            </a>
+
+            <a href="https://www.wuzzuf.net" target="_blank">
+                <img src="{% static 'images/wuzzuf.jpeg' %}" width="70">
+            </a>
+        </div>
+    </section>
+
+    <section class="card" id="About">
+        <h2>About Us</h2>
+        <p>
+            JobHub is a job search platform that collects job opportunities from different platforms
+            and displays them in one place to make job searching easier.
+        </p>
+    </section>
+
+    <section class="card" id="Contact">
+        <h2>Contact Us</h2>
+        <p>Email: jobhub@gmail.com</p>
+        <p>Phone: +20 123 456 7890</p>
+    </section>
+
+    <section class="card">
+        <h3>Project Team</h3>
+        <ul>
+            <li>Maryam Nabil</li>
+            <li>Katren Wagih</li>
+            <li>Beshoy Robert</li>
+            <li>Andrew Wael</li>
+            <li>Robin Sherif</li>
+        </ul>
+    </section>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

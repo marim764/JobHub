@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Job List</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Job_Details.css' %}">
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+
+    <main id="jobsContainer">
+        {% for job in jobs %}
+            <article class="job-card">
+                <h3 class="job-title">{{ job.title }}</h3>
+                <p class="job-info">{{ job.company }} - {{ job.location }}</p>
+                <p class="job-type">{{ job.get_type_display }}</p> 
+                {% if job.applicationUrl %}
+                    <a href="{{ job.applicationUrl }}" target="_blank" class="apply-btn">Apply on Site</a>
+                {% else %}
+                    <a href="{% url 'application_form' %}?job_id={{ job.id }}" class="apply-btn">Apply Now</a>
+                {% endif %}
+                &nbsp;
+                <a href="{% url 'job_details' job.id %}" class="secondary-btn">View Details</a>
+                <hr>
+            </article>
+            {% empty %}
+            <p align="center">No jobs available right now.</p>
+        {% endfor %}
+    </main>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+    
+    <script src="{% static 'js/jobs.js' %}"></script>
+    <script src="{% static 'js/appliedThing.js' %}"></script>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

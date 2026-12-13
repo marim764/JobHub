@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Applied Jobs</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Applied_Jobs.css' %}">
+</head>
+
+<body>
+    <!--HEADER-->   
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div>
+    </div>
+
+    <h1 class="page-title">Applied Jobs</h1><br><br>
+
+    <!-- DIVIDER -->
+    <hr class="divider">        
+
+    <table class="table">
+        <thead class="table-header">
+            <tr>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Date Applied</th>
+                <th>Job Status</th>
+                <th>Job Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.job.company }}</td>
+                <td>{{ app.job.title }}</td>
+                <td>{{ app.applied_date|date:"Y-m-d H:i" }}</td>
+                <td>{{ app.job.get_status_display }}</td>
+                <td><a href="{% url 'job_details' app.job.id %}" class="apply-btn" style="text-decoration:none; padding: 5px 10px;">View Details</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">You have not applied for any jobs yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <!-- FOOTER -->
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/jobs.js' %}"></script>
+    <script src="{% static 'js/appliedThing.js' %}"></script>
+ <script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

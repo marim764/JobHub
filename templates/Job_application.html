@@ -1,0 +1,93 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Application Form</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Admin.css' %}">
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+    <h1 align="center">Form Application</h1>
+
+    <main>
+        <form method="POST" action="{% url 'application_form' %}">
+            {% csrf_token %}
+            <input type="hidden" name="job_id" value="{{ request.GET.job_id }}">
+            <fieldset>
+                <legend>Apply Form</legend>
+
+                <p>
+                    <label for="First_name">First name:</label><br>
+                    <input type="text" id="First_name" name="first_name" required>
+                </p>
+
+                <p>
+                    <label for="last_name">Last Name:</label><br>
+                    <input type="text" id="last_name" name="last_name" required>
+                </p>
+
+                <p>
+                    <label for="age">Age:</label><br>
+                    <input type="number" id="age" name="age" required min="18" max="70">
+                </p>
+
+                <p>
+                    <label for="cv">Upload your CV:</label><br>
+                    <input type="file" id="cv" name="cv">
+                </p>
+
+                <p>
+                    <label for="year_experience">Years of Experience:</label><br>
+                    <input type="number" id="year_experience" name="year_experience" min="0" required>
+                </p>
+
+                <p>
+                    <label for="descripe_self">Describe what does make you different?</label><br>
+                    <textarea id="descripe_self" name="describe_self" rows="5" cols="40" required></textarea>
+                </p>
+
+                <p>
+                    <label for="notes">Add Notes:</label><br>
+                    <textarea id="notes" name="notes" rows="5" cols="40"></textarea>
+                </p>
+
+                <p>
+                    <button type="submit">Submit Job</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+
+    <hr>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/jobs.js' %}"></script>
+    <script src="{% static 'js/appliedThing.js' %}"></script>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+
+</body>
+</html>

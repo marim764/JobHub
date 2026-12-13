@@ -1,0 +1,80 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JobHub | Search Results</title>
+    <link rel="stylesheet" href="{% static 'css/Style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/search.css' %}">
+    <style>
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: #f4f4f4;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .search-filters input, .search-filters select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #searchResultsContainer {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <a href="{% url 'home' %}">
+            <img src="{% static 'images/JobHub_Logo(2)white.png' %}" width="150">
+        </a>
+        <div class="nav"></div> 
+    </div>
+
+    <hr class="divider">
+
+    <section class="search-filters">
+        <input type="text" id="titleInput" placeholder="Title or Company">
+        <input type="text" id="locationInput" placeholder="Location">
+        <select id="typeInput">
+            <option value="">Any Type</option>
+            <option value="REMOTE">Remote</option>
+            <option value="OFFICE">Office</option>
+        </select>
+        <input type="number" id="expInput" placeholder="Max Experience" min="0">
+    </section>
+
+    <div id="searchResultsContainer">
+        <!-- Results will be injected here by AJAX -->
+        <p class="no-results">Loading jobs...</p>
+    </div>
+
+    <div class="dark-footer">
+        <p>&copy; 2026 JobHub </p>
+        <p>Faculty of Computers and AI - Cairo University</p>
+    </div>
+<script>
+    window.USER = {
+        isAuthenticated: "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true",
+        username: "{{ request.user.username }}",
+        role: "{{ request.user.profile.role|default:'' }}"
+    };
+</script>
+    <script src="{% static 'js/navbar.js' %}?v=1"></script>
+    <script src="{% static 'js/search.js' %}?v=1"></script>
+</body>
+</html>
