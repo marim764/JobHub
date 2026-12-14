@@ -9,15 +9,6 @@ It features a complete workflow for managing job postings and applications with 
 * **Persistent Auth:** Custom Login/Sign-up system with session management using `LocalStorage`.
 * **Responsive Design:** Fully styled with modern CSS for various screen sizes.
 
-## 📁 Project Structure
-* `1-HTML/`: Contains all page structures (Login, Admin, Jobs, etc.).
-* `2-CSS/`: Modular stylesheets for each section.
-* `3-JS/`: Core logic including Auth, Search, and CRUD operation
-
-## 🚀 How to Run
-1. Clone the repository.
-2. Open `1-HTML/home.html` in any modern browser.
-
 ## 👥 Team Members
 * Maryam Nabil
 * Catrin Wagih
